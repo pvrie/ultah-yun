@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family:sans-serif;
+    background:#fff0f3;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:auto;
+}
+
+/* 🌸 falling */
+.falling{
+    position:fixed;
+    top:-10px;
+    font-size:20px;
+    animation:fall linear infinite;
+    pointer-events:none;
+    z-index:0;
+}
+@keyframes fall{ to{transform:translateY(110vh);} }
+
+.container{
+    width:90%;
+    max-width:400px;
+    background:#fff;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    z-index:2;
+}
+
+.step{display:none;}
+.step.active{display:block;}
+
+/* button */
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:#ff4d6d;
+    color:#fff;
+    margin:5px;
+    cursor:pointer;
+    animation:pulse 1.5s infinite;
+    transition:0.15s;
+}
+button:hover{ transform:scale(1.08); }
+button:active{ transform:scale(0.9); }
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+    100%{transform:scale(1);}
+}
+
+input{
+    padding:10px;
+    width:80%;
+    border-radius:10px;
+    border:1px solid #ddd;
+}
+
+.error{ color:red; font-size:13px; }
+.hidden{display:none;}
+
+.envelope{ font-size:50px; cursor:pointer; }
+
+/* 🎁 gift */
+.gift-box{
+    position:relative;
+    width:120px;
+    height:120px;
+    margin:30px auto;
+    cursor:pointer;
+    z-index:5;
+}
+.box{
+    width:100%;
+    height:100%;
+    background:#ff4d6d;
+    border-radius:10px;
+}
+.lid{
+    position:absolute;
+    width:120%;
+    height:40px;
+    background:#c9184a;
+    top:-20px;
+    left:-10%;
+    border-radius:10px;
+    transition:0.6s;
+    transform-origin:left;
+    z-index:2;
+}
+.open .lid{ transform:rotate(-110deg); }
+
+/* flowers */
+.flowers{
+    position:absolute;
+    top:-40px;
+    left:50%;
+    transform:translateX(-50%);
+}
+.flower{
+    position:absolute;
+    font-size:28px;
+    animation:pop 0.6s ease forwards;
+}
+.f1{ left:-30px; top:-10px; }
+.f2{ left:0px; top:-30px; }
+.f3{ left:30px; top:-10px; }
+
+@keyframes pop{
+    0%{transform:scale(0);}
+    70%{transform:scale(1.3);}
+    100%{transform:scale(1);}
+}
+
+/* 📸 gallery scroll */
+#s5{
+    max-height:70vh;
+    overflow-y:auto;
+}
+
+#gallery{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:8px;
+    margin-top:10px;
+}
+
+#gallery img{
+    width:100%;
+    border-radius:12px;
+    object-fit:cover;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+
+<div class="container">
+
+<!-- STEP 0 -->
+<div class="step active" id="s0">
+<p>aku punya sesuatu buat yun, penasaran gak? 👀</p>
+<button onclick="startYes()">iya 😳</button>
+<button onclick="startNo()">engga 😒</button>
+</div>
+
+<!-- MARAH -->
+<div class="step" id="s99">
+<p>hm gak penasaran ya… 😤</p>
+<p>yodah ku simpen aja deh 😒</p>
+<button onclick="balik()">yodah maap 😭</button>
+</div>
+
+<!-- STEP 1 -->
+<div class="step" id="s1">
+<p>kapan tanggal pertama kita ketemu?</p>
+<input id="a1">
+<div id="e1" class="error hidden">salah woi</div>
+<button onclick="c1()">lanjut</button>
+</div>
+
+<!-- STEP 2 -->
+<div class="step" id="s2">
+<p>pertama mabar genshin, aku pake char apa?</p>
+<input id="a2">
+<div id="e2" class="error hidden">salah lagi 😤</div>
+<button onclick="c2()">lanjut</button>
+</div>
+
+<!-- STEP 3 -->
+<div class="step" id="s3">
+<p>warna favorit aku apa?</p>
+<input id="a3">
+<div id="e3" class="error hidden">masa lupa 😭</div>
+<button onclick="c3()">lanjut</button>
+</div>
+
+<!-- STEP 4 -->
+<div class="step" id="s4">
+<p>HOREE BENERR,kerenbgt yun, tap ini yakk ✉️</p>
+<div class="envelope" onclick="openLetter()">💌</div>
+
+<div id="letter" class="hidden">
+<p id="typingText"></p>
+</div>
+
+<div id="menu" class="hidden">
+<button onclick="openSpotify()">🎧 playlist</button>
+<button onclick="openGallery()">📸 kenangan</button>
+<button onclick="openGift()">🎁 hadiah</button>
+</div>
+</div>
+
+<!-- STEP 5 -->
+<div class="step" id="s5">
+<button onclick="next(5,4)">← kembali</button>
+<h3>kenangan kita 📸</h3>
+
+<div id="gallery">
+<img src="https://i.ibb.co/PvF0FP1R/image.jpg">
+<img src="https://i.ibb.co/848TQ2XV/image.jpg">
+<img src="https://i.ibb.co/90s0Ysj/image.jpg">
+<img src="https://i.ibb.co/pjyncGKM/image.jpg">
+</div>
+</div>
+
+<!-- STEP 6 -->
+<div class="step" id="s6">
+<button onclick="next(6,4)">← kembali</button>
+<h3>hadiah buat kamu 🎁</h3>
+
+<div class="gift-box" id="giftBox" onclick="openBox()">
+<div class="lid"></div>
+<div class="box"></div>
+
+<div class="flowers hidden" id="flowers">
+<div class="flower f1">🌸</div>
+<div class="flower f2">🌼</div>
+<div class="flower f3">🌷</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<script>
+function sound(){
+    clickSound.currentTime=0;
+    clickSound.play();
+}
+
+function next(a,b){
+    document.getElementById("s"+a).classList.remove("active");
+    document.getElementById("s"+b).classList.add("active");
+}
+
+function startYes(){ sound(); next(0,1); }
+function startNo(){ sound(); next(0,99); }
+function balik(){ sound(); next(99,0); }
+
+function c1(){
+    sound();
+    if(a1.value==="08122024"){ next(1,2); }
+    else{ e1.classList.remove("hidden"); }
+}
+function c2(){
+    sound();
+    if(a2.value.toLowerCase()==="alhaitam"){ next(2,3); }
+    else{ e2.classList.remove("hidden"); }
+}
+function c3(){
+    sound();
+    if(a3.value.toLowerCase()==="pink"){ next(3,4); }
+    else{ e3.classList.remove("hidden"); }
+}
+
+const text="selamat ulang tahunn, semogaa yun jadi makin sukses kedepannya, dimudahkan buat gapai mimpi yun, yg penting sehat terus biar bisa ttp temenin aku trs hehe, aku cumn bisa kasi kayak gini doang tpi doa aku gapernah putus kok buat yun lopyu";
+let i=0;
+
+function typeWriter(){
+    if(i<text.length){
+        typingText.innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(typeWriter,40);
+    }
+}
+
+function openLetter(){
+    sound();
+    letter.classList.remove("hidden");
+    menu.classList.remove("hidden");
+    typingText.innerHTML="";
+    i=0;
+    typeWriter();
+}
+
+function openSpotify(){
+    sound();
+    window.open("https://open.spotify.com/playlist/0dLbwGpfxbHmc8NVA9my8T", "_blank");
+}
+
+function openGallery(){ next(4,5); }
+function openGift(){ next(4,6); }
+
+function openBox(){
+    sound();
+    giftBox.classList.add("open");
+    flowers.classList.remove("hidden");
+}
+
+setInterval(()=>{
+    const f=document.createElement("div");
+    f.className="falling";
+    f.innerHTML="🌸";
+    f.style.left=Math.random()*100+"vw";
+    f.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
